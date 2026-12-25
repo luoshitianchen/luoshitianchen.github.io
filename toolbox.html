@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>在线工具箱 - 编解码/哈希/CIDR/JWT - hacker-lab 博客</title>
+  <meta name="description" content="在线小工具箱：Base64、URL、Hex 编解码，MD5/SHA1/SHA256 哈希计算，CIDR 子网计算，时间戳转换，JWT 解码，常用端口速查。纯前端实现。">
+  <meta name="keywords" content="在线工具,Base64编解码,哈希计算,CIDR计算,时间戳转换,JWT解码,端口速查,hacker-lab">
+  <link rel="canonical" href="https://luoshitianchen.github.io/toolbox.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="hacker-lab 博客">
+  <meta property="og:title" content="在线工具箱 - hacker-lab 博客">
+  <meta property="og:description" content="编解码、哈希、CIDR、时间戳、JWT、端口速查，纯前端小工具。">
+  <meta property="og:url" content="https://luoshitianchen.github.io/toolbox.html">
+  <meta property="og:locale" content="zh_CN">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6822572800465278" crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="assets/style.css">
+  <script defer src="assets/matrix.js"></script>
+</head>
+<body>
+  <nav class="site-nav" aria-label="主导航">
+    <a class="brand" href="index.html">hacker-lab</a>
+    <ul>
+      <li><a href="index.html">首页</a></li>
+      <li><a href="index.html#posts">文章列表</a></li>
+      <li><a href="tools.html">工具</a></li>
+      <li><a href="toolbox.html" aria-current="page">在线工具</a></li>
+      <li><a href="about.html">关于</a></li>
+    </ul>
+  </nav>
+  <header>
+    <h1>在线工具箱</h1>
+    <p class="subtitle">纯前端实现 · 数据不离开你的浏览器</p>
+  </header>
+  <main>
+    <div class="tool-index">
+      <a href="#codec"><strong>编解码</strong><span>Base64 / URL / Hex</span></a>
+      <a href="#hash"><strong>哈希计算</strong><span>MD5 / SHA1 / SHA256</span></a>
+      <a href="#cidr"><strong>CIDR 计算</strong><span>子网 / 广播 / 主机数</span></a>
+      <a href="#timestamp"><strong>时间戳转换</strong><span>秒 / 毫秒 ↔ 日期</span></a>
+      <a href="#jwt"><strong>JWT 解码</strong><span>Header / Payload</span></a>
+      <a href="#ports"><strong>端口速查</strong><span>常用服务端口表</span></a>
+    </div>
+
+    <section class="tool-card" id="codec">
+      <h2>Base64 / URL / Hex 编解码</h2>
+      <div class="tool-form" style="grid-template-columns:1fr"><div><label for="codecIn">输入</label><textarea id="codecIn" rows="4">hello hacker-lab</textarea></div></div>
+      <div class="copy-row">
+        <button class="btn" data-op="b64e" type="button">Base64 编码</button>
+        <button class="btn btn-ghost" data-op="b64d" type="button">Base64 解码</button>
+        <button class="btn" data-op="urle" type="button">URL 编码</button>
+        <button class="btn btn-ghost" data-op="urld" type="button">URL 解码</button>
+        <button class="btn" data-op="hexe" type="button">转 Hex</button>
+        <button class="btn btn-ghost" data-op="hexd" type="button">Hex 还原</button>
+      </div>
+      <pre class="output" id="codecOut">结果将显示在这里</pre>
+      <div class="copy-row"><button class="btn btn-ghost" data-copy="codecOut" type="button">复制结果</button></div>
+    </section>
+
+    <section class="tool-card" id="hash">
+      <h2>哈希计算 MD5 / SHA1 / SHA256</h2>
+      <div class="tool-form" style="grid-template-columns:1fr"><div><label for="hashIn">输入文本</label><textarea id="hashIn" rows="3">hacker-lab</textarea></div></div>
+      <div class="copy-row"><button class="btn" id="hashBtn" type="button">计算哈希</button><button class="btn btn-ghost" data-copy="hashOut" type="button">复制结果</button></div>
+      <pre class="output" id="hashOut">结果将显示在这里</pre>
+    </section>
+
+    <section class="tool-card" id="cidr">
+      <h2>CIDR 子网计算</h2>
+      <div class="tool-form">
+        <div><label for="cidrIn">CIDR（如 192.168.1.10/24）</label><input id="cidrIn" value="192.168.1.10/24"></div>
+      </div>
+      <div class="copy-row"><button class="btn" id="cidrBtn" type="button">计算</button><button class="btn btn-ghost" data-copy="cidrOut" type="button">复制结果</button></div>
+      <pre class="output" id="cidrOut">结果将显示在这里</pre>
+    </section>
+
+    <section class="tool-card" id="timestamp">
+      <h2>时间戳转换</h2>
+      <div class="tool-form">
+        <div><label for="tsIn">Unix 时间戳（秒或毫秒）</label><input id="tsIn" placeholder="如 1766707200"></div>
+        <div><label for="dateIn">日期时间</label><input id="dateIn" type="datetime-local"></div>
+      </div>
+      <div class="copy-row">
+        <button class="btn" id="tsToDate" type="button">时间戳 → 日期</button>
+        <button class="btn" id="dateToTs" type="button">日期 → 时间戳</button>
+        <button class="btn btn-ghost" id="tsNow" type="button">当前时间</button>
+        <button class="btn btn-ghost" data-copy="tsOut" type="button">复制结果</button>
+      </div>
+      <pre class="output" id="tsOut">结果将显示在这里</pre>
+    </section>
+
+    <section class="tool-card" id="jwt">
+      <h2>JWT 解码</h2>
+      <p>仅解码 Header 与 Payload（不验证签名），请勿粘贴真实生产令牌。</p>
+      <div class="tool-form" style="grid-template-columns:1fr"><div><label for="jwtIn">JWT</label><textarea id="jwtIn" rows="4" placeholder="eyJhbGciOi...">eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJoYWNrZXItbGFiIiwibmFtZSI6ImRlbW8iLCJpYXQiOjE3NjY3MDcyMDB9.signature</textarea></div></div>
+      <div class="copy-row"><button class="btn" id="jwtBtn" type="button">解码</button><button class="btn btn-ghost" data-copy="jwtOut" type="button">复制结果</button></div>
+      <pre class="output" id="jwtOut">结果将显示在这里</pre>
+    </section>
+
+    <section class="tool-card" id="ports">
+      <h2>常用端口速查表</h2>
+      <div class="tool-form"><div><label for="portSearch">搜索端口或服务</label><input id="portSearch" placeholder="如 443 或 ssh"></div></div>
+      <table id="portTable"><thead><tr><th>端口</th><th>协议</th><th>服务</th><th>说明</th></tr></thead><tbody></tbody></table>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div><strong>hacker-lab 博客</strong><br>每日更新最新网络漏洞复现过程</div>
+    <nav aria-label="页脚导航"><a href="index.html">首页</a> · <a href="index.html#posts">文章列表</a> · <a href="tools.html">工具</a> · <a href="toolbox.html">在线工具</a> · <a href="about.html">关于</a></nav>
+    <div class="motto">root@hacker-lab:~$ stay curious, stay secure</div>
+  </footer>
+<script>
+const $=id=>document.getElementById(id),enc=new TextEncoder(),dec=new TextDecoder();
+document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText($(b.dataset.copy).textContent);b.textContent='已复制 ✓';setTimeout(()=>b.textContent='复制结果',1500)}catch(e){b.textContent='复制失败'}});
+const ops={b64e:s=>btoa(String.fromCharCode(...enc.encode(s))),b64d:s=>dec.decode(Uint8Array.from(atob(s.trim()),c=>c.charCodeAt(0))),urle:s=>encodeURIComponent(s),urld:s=>decodeURIComponent(s),hexe:s=>[...enc.encode(s)].map(b=>b.toString(16).padStart(2,'0')).join(''),hexd:s=>dec.decode(Uint8Array.from(s.replace(/\s+/g,'').match(/.{1,2}/g)||[],h=>parseInt(h,16)))};
+document.querySelectorAll('[data-op]').forEach(b=>b.onclick=()=>{try{$('codecOut').textContent=ops[b.dataset.op]($('codecIn').value)}catch(e){$('codecOut').textContent='转换失败：输入格式不正确'}});
+function md5(input){const bytes=[...enc.encode(input)];const origLen=bytes.length;bytes.push(0x80);while(bytes.length%64!==56)bytes.push(0);const bitLen=origLen*8;for(let i=0;i<8;i++)bytes.push(Math.floor(bitLen/Math.pow(2,8*i))%256);const S=[7,12,17,22,7,12,17,22,7,12,17,22,7,12,17,22,5,9,14,20,5,9,14,20,5,9,14,20,5,9,14,20,4,11,16,23,4,11,16,23,4,11,16,23,4,11,16,23,6,10,15,21,6,10,15,21,6,10,15,21,6,10,15,21];const K=[];for(let i=0;i<64;i++)K[i]=Math.floor(Math.abs(Math.sin(i+1))*4294967296);let a0=0x67452301,b0=0xefcdab89,c0=0x98badcfe,d0=0x10325476;const rot=(x,c)=>(x<<c)|(x>>>(32-c));for(let off=0;off<bytes.length;off+=64){const M=[];for(let i=0;i<16;i++)M[i]=bytes[off+i*4]|bytes[off+i*4+1]<<8|bytes[off+i*4+2]<<16|bytes[off+i*4+3]<<24;let A=a0,B=b0,C=c0,D=d0;for(let i=0;i<64;i++){let F,g;if(i<16){F=(B&C)|(~B&D);g=i}else if(i<32){F=(D&B)|(~D&C);g=(5*i+1)%16}else if(i<48){F=B^C^D;g=(3*i+5)%16}else{F=C^(B|~D);g=(7*i)%16}F=(F+A+K[i]+M[g])|0;A=D;D=C;C=B;B=(B+rot(F,S[i]))|0}a0=(a0+A)|0;b0=(b0+B)|0;c0=(c0+C)|0;d0=(d0+D)|0}return[a0,b0,c0,d0].map(n=>[0,8,16,24].map(s=>((n>>>s)&255).toString(16).padStart(2,'0')).join('')).join('')}
+async function sha(algo,s){const h=await crypto.subtle.digest(algo,enc.encode(s));return[...new Uint8Array(h)].map(b=>b.toString(16).padStart(2,'0')).join('')}
+$('hashBtn').onclick=async()=>{const s=$('hashIn').value;$('hashOut').textContent='MD5:    '+md5(s)+'\nSHA1:   '+await sha('SHA-1',s)+'\nSHA256: '+await sha('SHA-256',s)};
+const ip2n=ip=>ip.split('.').reduce((a,o)=>(a<<8)+(+o),0)>>>0,n2ip=n=>[24,16,8,0].map(s=>(n>>>s)&255).join('.');
+$('cidrBtn').onclick=()=>{try{const[ip,bitsS]=$('cidrIn').value.trim().split('/');const bits=+bitsS;if(!/^(\d{1,3}\.){3}\d{1,3}$/.test(ip)||bits<0||bits>32)throw 0;const mask=bits===0?0:(0xffffffff<<(32-bits))>>>0;const net=(ip2n(ip)&mask)>>>0,bcast=(net|(~mask>>>0))>>>0;const hosts=bits>=31?Math.pow(2,32-bits):Math.pow(2,32-bits)-2;$('cidrOut').textContent='网络地址: '+n2ip(net)+'/'+bits+'\n子网掩码: '+n2ip(mask)+'\n广播地址: '+n2ip(bcast)+'\n可用主机: '+(bits>=31?n2ip(net)+' - '+n2ip(bcast):n2ip(net+1)+' - '+n2ip(bcast-1))+'\n主机数量: '+hosts}catch(e){$('cidrOut').textContent='格式不正确，示例：192.168.1.10/24'}};
+function fmtTs(ms){const d=new Date(ms);return '本地时间: '+d.toLocaleString('zh-CN',{hour12:false})+'\nUTC:      '+d.toISOString()+'\n秒级:     '+Math.floor(ms/1000)+'\n毫秒级:   '+ms}
+$('tsToDate').onclick=()=>{let v=+$('tsIn').value.trim();if(!v){$('tsOut').textContent='请输入时间戳';return}if(Math.abs(v)<1e12)v*=1000;$('tsOut').textContent=fmtTs(v)};
+$('dateToTs').onclick=()=>{const v=$('dateIn').value;if(!v){$('tsOut').textContent='请选择日期时间';return}$('tsOut').textContent=fmtTs(new Date(v).getTime())};
+$('tsNow').onclick=()=>{$('tsOut').textContent=fmtTs(Date.now())};
+$('jwtBtn').onclick=()=>{try{const parts=$('jwtIn').value.trim().split('.');if(parts.length<2)throw 0;const decPart=s=>JSON.parse(dec.decode(Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/').padEnd(Math.ceil(s.length/4)*4,'=')),c=>c.charCodeAt(0))));$('jwtOut').textContent='Header:\n'+JSON.stringify(decPart(parts[0]),null,2)+'\n\nPayload:\n'+JSON.stringify(decPart(parts[1]),null,2)}catch(e){$('jwtOut').textContent='解码失败：不是有效的 JWT'}};
+const ports=[[21,'TCP','FTP','文件传输'],[22,'TCP','SSH','远程登录'],[23,'TCP','Telnet','远程终端（不安全）'],[25,'TCP','SMTP','邮件发送'],[53,'UDP/TCP','DNS','域名解析'],[67,'UDP','DHCP','地址分配'],[80,'TCP','HTTP','Web 服务'],[110,'TCP','POP3','邮件接收'],[143,'TCP','IMAP','邮件接收'],[443,'TCP','HTTPS','加密 Web'],[445,'TCP','SMB','文件共享'],[3306,'TCP','MySQL','数据库'],[3389,'TCP','RDP','远程桌面'],[5432,'TCP','PostgreSQL','数据库'],[5900,'TCP','VNC','远程桌面'],[6379,'TCP','Redis','缓存数据库'],[8080,'TCP','HTTP-Alt','Web 代理/应用'],[8443,'TCP','HTTPS-Alt','加密 Web'],[27017,'TCP','MongoDB','数据库']];
+function renderPorts(q=''){document.querySelector('#portTable tbody').innerHTML=ports.filter(p=>!q||p.join(' ').toLowerCase().includes(q.toLowerCase())).map(p=>'<tr><td>'+p[0]+'</td><td>'+p[1]+'</td><td>'+p[2]+'</td><td>'+p[3]+'</td></tr>').join('')}
+renderPorts();$('portSearch').addEventListener('input',e=>renderPorts(e.target.value.trim()));
+</script>
+</body>
+</html>
