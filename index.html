@@ -9,19 +9,33 @@
   <script defer src="assets/matrix.js"></script>
 </head>
 <body>
+  <nav class="site-nav" aria-label="主导航">
+    <a class="brand" href="index.html">hacker-lab</a>
+    <ul>
+      <li><a href="index.html" aria-current="page">首页</a></li>
+      <li><a href="index.html#posts">文章列表</a></li>
+      <li><a href="about.html">关于</a></li>
+    </ul>
+  </nav>
   <header>
     <h1>hacker-lab 博客</h1>
     <p class="subtitle">记录网络安全学习与生活</p>
   </header>
-  <main>
+  <main id="posts">
     <p class="intro">每日更新最新网络漏洞复现过程，敬请期待。</p>
+    <h2 class="section-title">最新文章 LATEST_POSTS</h2>
     <a class="post-card" href="posts/2026-12-26-cve-2026-125615.html">
       <span class="date">[ 2026-12-26 ]</span>
       <h2>CVE-2026-125615：Movable Type 安装向导未授权操作系统命令注入复现</h2>
       <p>Movable Type 安装向导未授权命令注入漏洞的原理分析与本地复现记录。</p>
+      <span class="tags"><span class="tag">漏洞复现</span><span class="tag">RCE</span><span class="tag">CWE-78</span><span class="tag">CMS</span></span>
       <span class="read">&gt; READ_POST --execute</span>
     </a>
   </main>
-  <footer>root@hacker-lab:~$ echo "stay curious, stay secure"</footer>
+  <footer class="site-footer">
+    <div><strong>hacker-lab 博客</strong><br>每日更新最新网络漏洞复现过程</div>
+    <nav aria-label="页脚导航"><a href="index.html">首页</a> · <a href="index.html#posts">文章列表</a> · <a href="about.html">关于</a></nav>
+    <div class="motto">root@hacker-lab:~$ stay curious, stay secure</div>
+  </footer>
 </body>
 </html>
