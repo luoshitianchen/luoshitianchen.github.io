@@ -172,3 +172,13 @@ header h1::before{content:">_ ";font-family:ui-monospace,Consolas,monospace;colo
 
 body{background:radial-gradient(1100px 560px at 18% -8%,rgba(0,255,136,.09),transparent 60%),radial-gradient(900px 520px at 88% -4%,rgba(0,229,255,.08),transparent 58%),radial-gradient(760px 620px at 50% 115%,rgba(0,180,140,.06),transparent 62%),linear-gradient(180deg,#141920 0%,#10141a 42%,#0d1117 100%);background-attachment:fixed}
 body::before{display:block!important;z-index:0;background-image:linear-gradient(rgba(148,184,205,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(148,184,205,.045) 1px,transparent 1px);background-size:44px 44px}
+
+.tool-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:18px 0}
+.tool-form label{display:block;font-size:13px;color:var(--muted);margin-bottom:5px}
+.tool-form input,.tool-form select,.tool-form textarea{width:100%;background:#0c0f14;border:1px solid var(--line);border-radius:8px;color:var(--text);padding:10px 12px;font:14px ui-monospace,Consolas,monospace;outline:0}
+.tool-form input:focus,.tool-form select:focus,.tool-form textarea:focus{border-color:#00c978;box-shadow:0 0 0 3px rgba(0,255,136,.14)}
+.btn{display:inline-block;background:linear-gradient(90deg,#00c978,#00a8c8);color:#04120b;border:0;border-radius:8px;padding:9px 18px;font-weight:700;cursor:pointer;font-family:inherit}
+.btn:hover{filter:brightness(1.12)}
+.btn-ghost{background:#1d242f;color:#a9e8c6;border:1px solid var(--line)}
+.output{white-space:pre-wrap;word-break:break-all}
+.copy-row{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0 4px}
