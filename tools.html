@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>常用安全工具使用方法 - hacker-lab 博客</title>
+  <meta name="description" content="常用安全工具使用方法汇总：nmap、Burp Suite、Metasploit、sqlmap、Wireshark、hashcat、Gobuster/ffuf、Nuclei 的简介、安装与常用命令示例。">
+  <meta name="keywords" content="安全工具,nmap,Burp Suite,Metasploit,sqlmap,Wireshark,hashcat,Gobuster,ffuf,Nuclei,渗透测试工具">
+  <link rel="canonical" href="https://luoshitianchen.github.io/tools.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="hacker-lab 博客">
+  <meta property="og:title" content="常用安全工具使用方法 - hacker-lab 博客">
+  <meta property="og:description" content="nmap、Burp Suite、Metasploit、sqlmap 等常用安全工具的安装与常用命令。">
+  <meta property="og:url" content="https://luoshitianchen.github.io/tools.html">
+  <meta property="og:locale" content="zh_CN">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6822572800465278" crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="assets/style.css">
+  <script defer src="assets/matrix.js"></script>
+</head>
+<body>
+  <nav class="site-nav" aria-label="主导航">
+    <a class="brand" href="index.html">hacker-lab</a>
+    <ul>
+      <li><a href="index.html">首页</a></li>
+      <li><a href="index.html#posts">文章列表</a></li>
+      <li><a href="tools.html" aria-current="page">工具</a></li>
+      <li><a href="about.html">关于</a></li>
+    </ul>
+  </nav>
+  <header>
+    <h1>常用安全工具</h1>
+    <p class="subtitle">工具使用方法速查 · 仅用于授权测试与学习</p>
+  </header>
+  <main>
+    <p class="intro">以下命令中的目标地址请替换为你自己拥有或已获授权测试的资产（如本地靶场）。未经授权对他人系统进行扫描或攻击是违法行为。</p>
+    <div class="tool-index">
+      <a href="#nmap"><strong>nmap</strong><span>端口与服务扫描</span></a>
+      <a href="#burp"><strong>Burp Suite</strong><span>Web 代理与抓包改包</span></a>
+      <a href="#metasploit"><strong>Metasploit</strong><span>漏洞利用框架</span></a>
+      <a href="#sqlmap"><strong>sqlmap</strong><span>SQL 注入自动化检测</span></a>
+      <a href="#wireshark"><strong>Wireshark</strong><span>网络抓包分析</span></a>
+      <a href="#hashcat"><strong>hashcat</strong><span>哈希口令恢复</span></a>
+      <a href="#gobuster"><strong>Gobuster / ffuf</strong><span>目录与参数爆破</span></a>
+      <a href="#nuclei"><strong>Nuclei</strong><span>模板化漏洞扫描</span></a>
+    </div>
+
+    <section class="tool-card" id="nmap">
+      <h2>nmap</h2>
+      <p><strong>简介：</strong>网络发现与端口扫描工具，可识别开放端口、服务版本与操作系统指纹。</p>
+      <h3>安装</h3>
+      <pre># Debian/Ubuntu/Kali
+sudo apt install nmap
+# macOS
+brew install nmap</pre>
+      <h3>常用命令</h3>
+      <pre>nmap 192.168.1.10                 # 默认扫描常用端口
+nmap -sV -sC 192.168.1.10         # 服务版本 + 默认脚本
+nmap -p- --min-rate 2000 192.168.1.10   # 全端口快速扫描
+nmap -p 80,443 -A 192.168.1.10    # 指定端口深入探测
+nmap -sn 192.168.1.0/24           # 仅主机发现
+nmap -oN scan.txt 192.168.1.10    # 保存结果</pre>
+    </section>
+
+    <section class="tool-card" id="burp">
+      <h2>Burp Suite</h2>
+      <p><strong>简介：</strong>Web 安全测试代理，可拦截、查看与修改浏览器与服务器之间的 HTTP/HTTPS 请求，含 Repeater、Intruder、Decoder 等模块。</p>
+      <h3>安装</h3>
+      <pre># Kali 已预装；其他系统从 PortSwigger 官网下载 Community 版
+# 浏览器代理设置为 127.0.0.1:8080，并安装 Burp CA 证书以抓 HTTPS</pre>
+      <h3>常用用法</h3>
+      <pre>Proxy &gt; Intercept：拦截请求，修改参数后 Forward 放行
+Proxy &gt; HTTP history：查看历史请求，右键 Send to Repeater
+Repeater：反复重放请求，观察响应变化（测注入、越权等）
+Intruder：对参数做批量尝试（爆破、枚举，注意控制速率）
+Decoder：URL/Base64/Hex 编解码
+Target &gt; Site map：梳理站点结构与接口</pre>
+    </section>
+
+    <section class="tool-card" id="metasploit">
+      <h2>Metasploit</h2>
+      <p><strong>简介：</strong>漏洞利用与后渗透框架，集成大量 exploit、payload 与辅助模块，适合在靶场中验证漏洞影响。</p>
+      <h3>安装</h3>
+      <pre># Kali 已预装
+msfconsole
+# 其他系统可使用官方安装包或 Docker 镜像</pre>
+      <h3>常用命令</h3>
+      <pre>search cve:2026 type:exploit     # 搜索模块
+use exploit/multi/handler        # 选择模块
+show options                     # 查看参数
+set RHOSTS 192.168.1.10          # 设置目标
+set LHOST 192.168.1.5            # 设置监听地址
+check                            # 检测目标是否受影响
+run                              # 执行（仅授权目标）
+sessions -l                      # 查看会话</pre>
+    </section>
+
+    <section class="tool-card" id="sqlmap">
+      <h2>sqlmap</h2>
+      <p><strong>简介：</strong>自动化 SQL 注入检测与利用工具，支持多种数据库与注入技术。</p>
+      <h3>安装</h3>
+      <pre>sudo apt install sqlmap
+# 或源码运行：git clone https://github.com/sqlmapproject/sqlmap</pre>
+      <h3>常用命令</h3>
+      <pre>sqlmap -u "http://target.local/item?id=1" --batch        # 基础检测
+sqlmap -u "http://target.local/item?id=1" --dbs          # 列数据库
+sqlmap -u "http://target.local/item?id=1" -D dbname --tables
+sqlmap -r request.txt --batch        # 从 Burp 保存的请求文件检测
+sqlmap -u "..." --level=3 --risk=2   # 提高检测强度（更慢）</pre>
+      <p>提示：优先在本地靶场（如 DVWA、sqli-labs）练习，生产环境检测前务必取得授权并控制速率。</p>
+    </section>
+
+    <section class="tool-card" id="wireshark">
+      <h2>Wireshark</h2>
+      <p><strong>简介：</strong>图形化网络协议分析工具，用于抓包排查网络问题与分析协议流量。</p>
+      <h3>安装</h3>
+      <pre>sudo apt install wireshark
+# 命令行版 tshark：sudo apt install tshark</pre>
+      <h3>常用用法</h3>
+      <pre>显示过滤器：http.request        # 只看 HTTP 请求
+显示过滤器：tcp.port == 443     # 指定端口
+显示过滤器：ip.addr == 192.168.1.10 &amp;&amp; dns
+Follow &gt; TCP Stream：还原一次 TCP 会话内容
+Statistics &gt; Protocol Hierarchy：查看协议占比
+tshark -i eth0 -f "port 80"      # 命令行抓包</pre>
+    </section>
+
+    <section class="tool-card" id="hashcat">
+      <h2>hashcat</h2>
+      <p><strong>简介：</strong>利用 GPU/CPU 进行哈希口令恢复的工具，常用于审计弱口令（仅限自有哈希）。</p>
+      <h3>安装</h3>
+      <pre>sudo apt install hashcat</pre>
+      <h3>常用命令</h3>
+      <pre>hashcat -m 0 hashes.txt rockyou.txt        # MD5 字典攻击
+hashcat -m 1000 hashes.txt rockyou.txt     # NTLM
+ hashcat -m 1800 hashes.txt rockyou.txt    # sha512crypt (Linux shadow)
+hashcat -m 0 hashes.txt --show             # 查看已破解结果
+hashcat --help | grep -i bcrypt            # 查询哈希模式编号</pre>
+      <p>提示：先确认哈希类型再选 -m 模式；字典质量比算力更重要。</p>
+    </section>
+
+    <section class="tool-card" id="gobuster">
+      <h2>Gobuster / ffuf</h2>
+      <p><strong>简介：</strong>目录、文件与虚拟主机枚举工具，通过字典爆破发现隐藏路径与接口。</p>
+      <h3>安装</h3>
+      <pre>sudo apt install gobuster ffuf</pre>
+      <h3>常用命令</h3>
+      <pre>gobuster dir -u http://target.local -w /usr/share/wordlists/dirb/common.txt
+ffuf -u http://target.local/FUZZ -w wordlist.txt
+ffuf -u http://target.local/FUZZ -w wordlist.txt -mc 200,301,403
+ffuf -u "http://target.local/api?id=FUZZ" -w ids.txt   # 参数枚举</pre>
+    </section>
+
+    <section class="tool-card" id="nuclei">
+      <h2>Nuclei</h2>
+      <p><strong>简介：</strong>基于模板的漏洞扫描器，社区模板覆盖大量 CVE 与错误配置，适合快速批量排查自有资产。</p>
+      <h3>安装</h3>
+      <pre># Kali / Go 环境
+sudo apt install nuclei
+# 或 go install github.com/projectdiscovery/nuclei/v3/cmd/nuclei@latest
+nuclei -update-templates</pre>
+      <h3>常用命令</h3>
+      <pre>nuclei -u http://target.local                 # 默认模板扫描
+nuclei -l urls.txt -severity critical,high    # 只跑高危模板
+nuclei -u http://target.local -tags cve,rce   # 按标签筛选
+nuclei -u http://target.local -o result.txt   # 保存结果</pre>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div><strong>hacker-lab 博客</strong><br>每日更新最新网络漏洞复现过程</div>
+    <nav aria-label="页脚导航"><a href="index.html">首页</a> · <a href="index.html#posts">文章列表</a> · <a href="tools.html">工具</a> · <a href="about.html">关于</a></nav>
+    <div class="motto">root@hacker-lab:~$ stay curious, stay secure</div>
+  </footer>
+</body>
+</html>
