@@ -141,3 +141,14 @@ h2[id]{scroll-margin-top:96px}
 @media(max-width:640px){.site-footer{flex-direction:column;align-items:flex-start}.toc{padding:17px 18px}}
 
 .section-title{font-family:inherit;color:#eef3f8;letter-spacing:0}.section-title::before{content:none}.tag{border-color:var(--line);background:#1d242f;color:#a9bccd}.toc{background:var(--panel2);border:1px solid var(--line);border-left:3px solid var(--green);box-shadow:none}.toc-title{font-family:inherit;color:#dbe4ee;text-shadow:none}.site-footer{margin:0;background:#14181f;border:0;border-top:1px solid var(--line);border-radius:0;box-shadow:none;font-family:inherit}.site-footer strong{text-shadow:none;color:#eef3f8}.site-footer .motto{color:#7f8b99}
+
+/* hacker-lab brand identity */
+.site-nav{box-shadow:inset 0 -2px 0 0 transparent;background-image:linear-gradient(#12151a,#12151a),linear-gradient(90deg,#00ff88,#00e5ff,transparent);background-origin:border-box;background-clip:padding-box,border-box;border-bottom:2px solid transparent}
+.site-nav .brand{font-family:ui-monospace,Consolas,monospace;font-size:18px;background:linear-gradient(90deg,#5cffb1,#54e0ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.site-nav .brand::before{content:">_ ";color:#00ff88;-webkit-text-fill-color:#00ff88}
+.sidebar h3::before,.outline h3::before{content:"// ";color:#00d67a}
+.sidebar a.active{border-left:3px solid #00ff88;border-radius:0 6px 6px 0}
+header h1::before{content:">_ ";font-family:ui-monospace,Consolas,monospace;color:#00d67a;font-size:.62em;vertical-align:.18em}
+.subtitle::before{content:"$ ";font-family:ui-monospace,Consolas,monospace;color:#00d67a}
+.post-card{border-left:3px solid transparent;background-image:linear-gradient(#151a21,#151a21),linear-gradient(180deg,#00ff88,#00e5ff);background-origin:border-box;background-clip:padding-box,border-box}
+.site-search:focus-within{border-color:#00c978;box-shadow:0 0 0 3px rgba(0,255,136,.14)}
