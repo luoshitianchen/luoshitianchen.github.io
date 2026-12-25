@@ -59,3 +59,20 @@ body{padding-top:22px}
 #posts{scroll-margin-top:96px}
 .about-card{margin-top:26px;padding:26px 28px;background:linear-gradient(150deg,var(--panel),rgba(0,18,24,.86));border:1px solid var(--line);border-radius:12px;box-shadow:0 0 22px rgba(0,255,136,.14)}
 @media(max-width:640px){.site-nav{top:8px;gap:10px;padding:10px 12px}.site-nav .brand{width:100%;margin-right:0}.site-nav ul{width:100%;flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px}.site-nav ul a{white-space:nowrap;padding:6px 10px}}
+
+.section-title{margin:34px 0 6px;font-family:ui-monospace,Consolas,monospace;color:#eafff3;letter-spacing:.06em}
+.section-title::before{content:"// ";color:var(--green)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.tag{display:inline-block;padding:2px 11px;border:1px solid rgba(0,229,255,.5);border-radius:999px;color:var(--cyan);background:rgba(0,229,255,.07);font:12.5px ui-monospace,Consolas,monospace;letter-spacing:.04em}
+.tag::before{content:"#";color:var(--green)}
+.toc{margin:24px 0;padding:20px 24px;background:linear-gradient(150deg,rgba(3,20,14,.88),rgba(0,18,24,.86));border:1px solid var(--line);border-left:4px solid var(--cyan);border-radius:12px;box-shadow:0 0 22px rgba(0,229,255,.14)}
+.toc-title{font-family:ui-monospace,Consolas,monospace;color:var(--green);letter-spacing:.1em;margin-bottom:8px;text-shadow:0 0 12px rgba(0,255,136,.6)}
+.toc ol{margin:6px 0 12px;padding-left:24px}
+.toc li{margin:3px 0;color:var(--muted);font-family:ui-monospace,Consolas,monospace;font-size:.95rem}
+.toc a{border:0}
+.back-list{display:inline-block;margin-top:4px;font-family:ui-monospace,Consolas,monospace}
+h2[id]{scroll-margin-top:96px}
+.site-footer{margin-top:52px;padding:26px 22px;display:flex;flex-wrap:wrap;gap:16px 34px;align-items:center;justify-content:space-between;text-align:left;background:rgba(2,16,12,.82);border:1px solid rgba(0,255,136,.32);border-radius:12px;box-shadow:0 0 22px rgba(0,255,136,.12);color:var(--muted);font-family:ui-monospace,Consolas,monospace;font-size:.92rem}
+.site-footer strong{color:#eafff3;text-shadow:0 0 10px rgba(0,255,136,.65)}
+.site-footer .motto{width:100%;color:var(--green);opacity:.85}
+@media(max-width:640px){.site-footer{flex-direction:column;align-items:flex-start}.toc{padding:17px 18px}}
