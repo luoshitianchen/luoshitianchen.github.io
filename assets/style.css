@@ -61,6 +61,23 @@ body{padding-top:22px}
 @media(max-width:640px){.site-nav{top:8px;gap:10px;padding:10px 12px}.site-nav .brand{width:100%;margin-right:0}.site-nav ul{width:100%;flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px}.site-nav ul a{white-space:nowrap;padding:6px 10px}}
 
 
+/* Textured background + tools page */
+body{background:radial-gradient(1100px 560px at 18% -8%,rgba(0,255,136,.09),transparent 60%),radial-gradient(900px 520px at 88% -4%,rgba(0,229,255,.08),transparent 58%),radial-gradient(760px 620px at 50% 115%,rgba(0,180,140,.06),transparent 62%),linear-gradient(180deg,#141920 0%,#10141a 42%,#0d1117 100%);background-attachment:fixed}
+body::before{display:block!important;content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background-image:linear-gradient(rgba(148,184,205,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(148,184,205,.045) 1px,transparent 1px);background-size:44px 44px;mask-image:linear-gradient(to bottom,rgba(0,0,0,.9),rgba(0,0,0,.35) 70%,transparent)}
+body::after{display:none!important}
+.site-nav,.layout,.site-footer{position:relative;z-index:1}
+.sidebar{background:rgba(18,23,30,.72);backdrop-filter:blur(6px)}
+.outline{background:transparent}
+.content{background:rgba(16,20,26,.42)}
+.tool-index{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;margin:20px 0 8px}
+.tool-index a{display:block;padding:14px 16px;background:rgba(21,26,33,.88);border:1px solid var(--line);border-radius:10px;color:#dbe4ee}
+.tool-index a:hover{border-color:rgba(0,255,136,.55);text-decoration:none;box-shadow:0 6px 20px rgba(0,0,0,.28)}
+.tool-index strong{display:block;font-family:ui-monospace,Consolas,monospace;color:#7ee2ae;margin-bottom:3px}
+.tool-index span{font-size:13.5px;color:var(--muted);line-height:1.55}
+.tool-card{margin:22px 0;padding:6px 24px 20px;background:rgba(21,26,33,.78);border:1px solid var(--line);border-radius:12px}
+.tool-card h2{margin-top:22px}
+.tool-card h3{font-size:16px;margin:18px 0 6px;color:#a9e8c6}
+
 /* Docs theme v2: clean dark documentation layout */
 :root{--bg:#12151a;--panel:#191e26;--panel2:#151a21;--green:#35d07f;--cyan:#5ec8e6;--text:#d8dee7;--muted:#9aa7b5;--line:#2a323e}
 body{max-width:none;margin:0;padding:0;background:#12151a;color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;font-size:16.5px;line-height:1.75}
@@ -152,3 +169,6 @@ header h1::before{content:">_ ";font-family:ui-monospace,Consolas,monospace;colo
 .subtitle::before{content:"$ ";font-family:ui-monospace,Consolas,monospace;color:#00d67a}
 .post-card{border-left:3px solid transparent;background-image:linear-gradient(#151a21,#151a21),linear-gradient(180deg,#00ff88,#00e5ff);background-origin:border-box;background-clip:padding-box,border-box}
 .site-search:focus-within{border-color:#00c978;box-shadow:0 0 0 3px rgba(0,255,136,.14)}
+
+body{background:radial-gradient(1100px 560px at 18% -8%,rgba(0,255,136,.09),transparent 60%),radial-gradient(900px 520px at 88% -4%,rgba(0,229,255,.08),transparent 58%),radial-gradient(760px 620px at 50% 115%,rgba(0,180,140,.06),transparent 62%),linear-gradient(180deg,#141920 0%,#10141a 42%,#0d1117 100%);background-attachment:fixed}
+body::before{display:block!important;z-index:0;background-image:linear-gradient(rgba(148,184,205,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(148,184,205,.045) 1px,transparent 1px);background-size:44px 44px}
