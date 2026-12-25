@@ -5,17 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>hacker-lab 博客</title>
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6822572800465278" crossorigin="anonymous"></script>
-  <style>
-    body { font-family: sans-serif; max-width: 760px; margin: 40px auto; padding: 0 20px; line-height: 1.7; color: #222; }
-    header { text-align: center; margin-bottom: 40px; }
-    .subtitle { color: #666; }
-    main { border-top: 1px solid #ddd; padding-top: 20px; }
-    ul.posts { list-style: none; padding: 0; }
-    ul.posts li { margin-bottom: 18px; }
-    .date { color: #888; font-size: 0.9em; margin-right: 8px; }
-    a { color: #1756a9; text-decoration: none; }
-    a:hover { text-decoration: underline; }
-  </style>
+  <link rel="stylesheet" href="assets/style.css">
+  <script defer src="assets/matrix.js"></script>
 </head>
 <body>
   <header>
@@ -23,10 +14,14 @@
     <p class="subtitle">记录网络安全学习与生活</p>
   </header>
   <main>
-    <p>每日更新最新网络漏洞复现过程，敬请期待。</p>
-    <ul class="posts">
-      <li><span class="date">2026-12-26</span><a href="posts/2026-12-26-cve-2026-125615.html">CVE-2026-125615：Movable Type 安装向导未授权操作系统命令注入复现</a></li>
-    </ul>
+    <p class="intro">每日更新最新网络漏洞复现过程，敬请期待。</p>
+    <a class="post-card" href="posts/2026-12-26-cve-2026-125615.html">
+      <span class="date">[ 2026-12-26 ]</span>
+      <h2>CVE-2026-125615：Movable Type 安装向导未授权操作系统命令注入复现</h2>
+      <p>Movable Type 安装向导未授权命令注入漏洞的原理分析与本地复现记录。</p>
+      <span class="read">&gt; READ_POST --execute</span>
+    </a>
   </main>
+  <footer>root@hacker-lab:~$ echo "stay curious, stay secure"</footer>
 </body>
 </html>
