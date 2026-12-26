@@ -36,6 +36,33 @@
     <p class="intro">每日更新最新网络漏洞复现过程，敬请期待。</p>
     <h2 class="section-title">最新文章 LATEST_POSTS</h2>
     <article>
+    <a class="post-card" href="posts/2026-12-26-cve-2026-142748.html">
+      <span class="date"><time datetime="2026-12-26">[ 2026-12-26 ]</time></span>
+      <h2>CVE-2026-142748（NemesIIS）：IIS + ASP.NET 未授权远程代码执行复现</h2>
+      <p>一个请求让经典 ASP.NET 编译并运行攻击者代码：三段逻辑链原理、本地 Windows 靶场标记验证与双补丁修复排查。</p>
+      <span class="tags"><span class="tag">漏洞复现</span><span class="tag">RCE</span><span class="tag">CWE-94</span><span class="tag">IIS</span></span>
+      <span class="read">&gt; READ_POST --execute</span>
+    </a>
+    </article>
+    <article>
+    <a class="post-card" href="posts/2026-12-26-cve-2026-143945.html">
+      <span class="date"><time datetime="2026-12-26">[ 2026-12-26 ]</time></span>
+      <h2>CVE-2026-143945：Node.js 26 的 JSON.parse 内存破坏复现</h2>
+      <p>V8 JSON 解析器 use-after-free：畸形深层嵌套 JSON 可崩溃进程、特定条件下 RCE，Docker 双版本对照复现。</p>
+      <span class="tags"><span class="tag">漏洞复现</span><span class="tag">Node.js</span><span class="tag">CWE-416</span><span class="tag">RCE</span></span>
+      <span class="read">&gt; READ_POST --execute</span>
+    </a>
+    </article>
+    <article>
+    <a class="post-card" href="posts/2026-12-26-cve-2025-29927.html">
+      <span class="date"><time datetime="2026-12-26">[ 2026-12-26 ]</time></span>
+      <h2>CVE-2025-29927：Next.js 中间件授权绕过复现</h2>
+      <p>伪造 x-middleware-subrequest 内部请求头跳过整层中间件授权；该洞 2026 年 12 月被 CISA 加入 KEV，本地 Docker 复现与根治建议。</p>
+      <span class="tags"><span class="tag">漏洞复现</span><span class="tag">Next.js</span><span class="tag">CWE-285</span><span class="tag">授权绕过</span></span>
+      <span class="read">&gt; READ_POST --execute</span>
+    </a>
+    </article>
+    <article>
     <a class="post-card" href="posts/2026-12-26-cve-2026-125615.html">
       <span class="date"><time datetime="2026-12-26">[ 2026-12-26 ]</time></span>
       <h2>CVE-2026-125615：Movable Type 安装向导未授权操作系统命令注入复现</h2>
