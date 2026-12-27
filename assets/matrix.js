@@ -30,11 +30,11 @@ const eatLines=[
 const css=document.createElement('style');
 css.textContent=`
 .whale-mascot{position:fixed;left:0;top:0;z-index:9999;width:96px;pointer-events:none;will-change:transform}
-.whale-mascot .wm-btn{pointer-events:auto;position:relative;display:block;width:100%;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.whale-mascot .wm-btn{pointer-events:auto;position:relative;display:block;width:100%;padding:0;border:0!important;outline:none;background:transparent;box-shadow:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .whale-mascot .wm-flip{transition:transform .3s ease}
 .whale-mascot .wm-float{animation:wm-float 3.2s ease-in-out infinite;transform-origin:50% 85%}
 .whale-mascot.swimming .wm-float{animation-duration:1.1s}
-.whale-mascot img{display:block;width:100%;height:auto;filter:drop-shadow(0 6px 14px rgba(0,229,255,.35))}
+.whale-mascot img{display:block;width:100%;height:auto;border:0!important;border-radius:0!important;background:transparent;box-shadow:none;outline:none}
 .whale-mascot .wm-lid{position:absolute;top:42.5%;width:11.5%;height:8%;background:#ffe3d3;border-radius:50%;transform:scaleY(0);transform-origin:50% 0;animation:wm-blink 4.6s infinite;pointer-events:none}
 .whale-mascot .wm-lid.l{left:30.5%}.whale-mascot .wm-lid.r{left:49.5%}
 .whale-mascot .wm-bubble{position:absolute;right:72%;bottom:94%;width:max-content;max-width:180px;padding:.45rem .65rem;border:1px solid rgba(0,229,255,.45);border-radius:12px 12px 2px 12px;background:rgba(10,18,28,.93);color:#dff6ff;font-size:13px;line-height:1.5;opacity:0;transform:translateY(6px) scale(.95);transition:opacity .25s,transform .25s;pointer-events:none;box-shadow:0 4px 16px rgba(0,0,0,.4)}
