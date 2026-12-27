@@ -10,7 +10,6 @@
 
 ;(()=>{ /* hacker-lab 鲸鱼娘吉祥物 v2：置顶乱跑 + 偷吃正文字 */
 if(document.querySelector('.whale-mascot'))return;
-try{if(sessionStorage.getItem('whale-mascot-off'))return}catch(e){}
 const inPosts=location.pathname.includes('/posts/'),p=inPosts?'../':'';
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const lines=[
@@ -33,15 +32,13 @@ css.textContent=`
 .whale-mascot .wm-btn{pointer-events:auto;position:relative;display:block;width:100%;padding:0;border:0!important;outline:none;background:transparent;box-shadow:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .whale-mascot .wm-flip{transition:transform .3s ease}
 .whale-mascot .wm-float{animation:wm-float 3.2s ease-in-out infinite;transform-origin:50% 85%}
-.whale-mascot.swimming .wm-float{animation-duration:1.1s}
+.whale-mascot.swimming .wm-float{animation-duration:2s}
 .whale-mascot img{display:block;width:100%;height:auto;border:0!important;border-radius:0!important;background:transparent;box-shadow:none;outline:none}
 .whale-mascot .wm-lid{position:absolute;top:42.5%;width:11.5%;height:8%;background:#ffe3d3;border-radius:50%;transform:scaleY(0);transform-origin:50% 0;animation:wm-blink 4.6s infinite;pointer-events:none}
 .whale-mascot .wm-lid.l{left:30.5%}.whale-mascot .wm-lid.r{left:49.5%}
 .whale-mascot .wm-bubble{position:absolute;right:72%;bottom:94%;width:max-content;max-width:180px;padding:.45rem .65rem;border:1px solid rgba(0,229,255,.45);border-radius:12px 12px 2px 12px;background:rgba(10,18,28,.93);color:#dff6ff;font-size:13px;line-height:1.5;opacity:0;transform:translateY(6px) scale(.95);transition:opacity .25s,transform .25s;pointer-events:none;box-shadow:0 4px 16px rgba(0,0,0,.4)}
 .whale-mascot .wm-bubble.show{opacity:1;transform:none}
 .whale-mascot .wm-dot{position:absolute;bottom:8%;border:1.5px solid rgba(140,225,255,.75);border-radius:50%;opacity:0;animation:wm-rise 3.8s ease-in infinite;pointer-events:none}
-.whale-mascot .wm-close{pointer-events:auto;position:absolute;top:-4px;right:-2px;width:20px;height:20px;border:1px solid rgba(0,229,255,.4);border-radius:50%;background:rgba(10,18,28,.85);color:#9fd8ef;font-size:12px;line-height:1;cursor:pointer;opacity:0;transition:opacity .2s;z-index:2}
-.whale-mascot:hover .wm-close,.whale-mascot:focus-within .wm-close{opacity:1}
 .whale-mascot .wm-heart{position:absolute;bottom:55%;color:#ff9ecb;font-size:15px;pointer-events:none;animation:wm-heart 1.1s ease-out forwards}
 .whale-mascot.jump .wm-float{animation:wm-jump .55s ease}
 .whale-mascot.chewing .wm-float{animation:wm-chew .42s ease-in-out 7}
@@ -63,7 +60,7 @@ box.innerHTML='<div class="wm-bubble" role="status"></div>'
 +'<img src="'+p+'assets/whale-girl.svg" alt="鲸鱼娘" width="96" height="96">'
 +'<span class="wm-lid l"></span><span class="wm-lid r"></span>'
 +'</span></span></button>'
-+'<button class="wm-close" type="button" aria-label="隐藏鲸鱼娘">×</button>';
+;
 [[6,7,0],[16,5,1.3],[88,6,2.2]].forEach(([l,s,d])=>{
   const dot=document.createElement('span');dot.className='wm-dot';
   dot.style.left=l+'%';dot.style.width=dot.style.height=s+'px';dot.style.animationDelay=d+'s';
@@ -94,7 +91,7 @@ function clampPos(nx,ny){
 function swimTo(nx,ny,speed){
   [nx,ny]=clampPos(nx,ny);
   const dist=Math.hypot(nx-x,ny-y);
-  const ms=Math.max(600,Math.min(4200,dist/(speed||0.16)));
+  const ms=Math.max(1200,Math.min(9000,dist/(speed||0.07)));
   place(nx,ny,ms);
   return new Promise(r=>setTimeout(()=>{box.classList.remove('swimming');r()},ms+30));
 }
@@ -103,17 +100,17 @@ async function roam(){
   if(busy||document.hidden||reduced)return;
   busy=true;
   const roll=Math.random();
-  if(roll<0.34){ await eatWord(); }
+  if(roll<0.12){ await eatWord(); }
   else{
     /* 随机游走：任意方向、任意距离，偶尔贴边巡游 */
     let nx,ny;
     if(Math.random()<0.3){ nx=Math.random()<0.5?6:innerWidth-W()-6; ny=80+Math.random()*(innerHeight-H()-100); }
     else{ nx=Math.random()*(innerWidth-W()); ny=80+Math.random()*(innerHeight-H()-100); }
-    await swimTo(nx,ny,0.1+Math.random()*0.14);
+    await swimTo(nx,ny,0.04+Math.random()*0.05);
     if(Math.random()<0.4)say();
   }
   busy=false;
-  roamTimer=setTimeout(roam,1800+Math.random()*4200);
+  roamTimer=setTimeout(roam,6000+Math.random()*9000);
 }
 /* ---- 偷吃正文字 ---- */
 function pickWord(){
@@ -150,11 +147,11 @@ function pickWord(){
 async function eatWord(){
   const span=pickWord();
   if(!span){ /* 没找到能吃的字就随便游一下 */
-    await swimTo(Math.random()*(innerWidth-W()),80+Math.random()*(innerHeight-H()-100),0.14);
+    await swimTo(Math.random()*(innerWidth-W()),80+Math.random()*(innerHeight-H()-100),0.06);
     return;
   }
   const r=span.getBoundingClientRect();
-  await swimTo(r.right-W()*0.25,r.top-H()*0.5,0.22);
+  await swimTo(r.right-W()*0.25,r.top-H()*0.5,0.09);
   box.classList.add('chewing');
   span.style.opacity='0.07';
   say(eatLines[Math.floor(Math.random()*eatLines.length)]);
@@ -163,7 +160,7 @@ async function eatWord(){
   /* 字恢复原样 */
   const parent=span.parentNode;
   if(parent){parent.replaceChild(document.createTextNode(span.textContent),span);parent.normalize();}
-  if(Math.random()<0.6)await swimTo(Math.random()*(innerWidth-W()),80+Math.random()*(innerHeight-H()-100),0.2);
+  if(Math.random()<0.4)await swimTo(Math.random()*(innerWidth-W()),80+Math.random()*(innerHeight-H()-100),0.07);
 }
 /* ---- 互动 ---- */
 btn.addEventListener('mouseenter',()=>{if(!busy)say();});
@@ -180,15 +177,11 @@ btn.addEventListener('click',async()=>{
   if(!reduced&&!busy){ /* 被戳了就逃跑 */
     busy=true;clearTimeout(roamTimer);
     await wait(380);
-    await swimTo(Math.random()*(innerWidth-W()),80+Math.random()*(innerHeight-H()-100),0.42);
-    busy=false;roamTimer=setTimeout(roam,2000+Math.random()*3000);
+    await swimTo(Math.random()*(innerWidth-W()),80+Math.random()*(innerHeight-H()-100),0.18);
+    busy=false;roamTimer=setTimeout(roam,6000+Math.random()*8000);
   }
-});
-box.querySelector('.wm-close').addEventListener('click',()=>{
-  try{sessionStorage.setItem('whale-mascot-off','1')}catch(e){}
-  clearTimeout(roamTimer);box.remove();
 });
 addEventListener('resize',()=>{const [nx,ny]=clampPos(x,y);place(nx,ny,0)},{passive:true});
 setTimeout(()=>say('主人，我来博客里巡游啦，顺便……偷吃几个字。'),1400);
-if(!reduced)roamTimer=setTimeout(roam,3500);
+if(!reduced)roamTimer=setTimeout(roam,6000);
 })();
