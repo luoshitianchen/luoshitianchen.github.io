@@ -185,3 +185,52 @@ addEventListener('resize',()=>{const [nx,ny]=clampPos(x,y);place(nx,ny,0)},{pass
 setTimeout(()=>say('主人，我来博客里巡游啦，顺便……偷吃几个字。'),1400);
 if(!reduced)roamTimer=setTimeout(roam,6000);
 })();
+
+;(()=>{ /* bilingual patch: language switch + English UI fixes */
+const path=location.pathname,en=path.includes('/en/'),inPosts=path.includes('/posts/');
+const root=en?(inPosts?'../../':'../'):(inPosts?'../':'');
+const ul=document.querySelector('.site-nav ul');
+if(ul&&!ul.querySelector('.lang-switch')){
+  const li=document.createElement('li');li.className='lang-switch';
+  let href,label;
+  if(en){label='中文';href=inPosts?'../../posts/'+path.split('/').pop():'../';}
+  else{label='English';href=inPosts?'../en/posts/'+path.split('/').pop():'en/';}
+  li.innerHTML='<a href="'+href+'" hreflang="'+(en?'zh-CN':'en')+'">'+label+'</a>';
+  ul.append(li);
+}
+if(!en)return;
+/* fix root-only pages linked relative to /en/ */
+document.querySelectorAll('a[href]').forEach(a=>{
+  const h=a.getAttribute('href');
+  const m=h.match(/^(?:\.\.\/)?(tools|toolbox|privacy|recommend|advertise|about)\.html(.*)$/);
+  if(m)a.setAttribute('href',root+m[1]+'.html'+m[2]);
+});
+const navMap={'首页':'Home','文章列表':'Posts','关于':'About','工具':'Tools','在线工具':'Toolbox','隐私政策':'Privacy','推荐工具':'Recommended','广告合作':'Advertise'};
+document.querySelectorAll('.site-nav a,.site-footer a,.sidebar a').forEach(a=>{
+  const t=a.textContent.trim();if(navMap[t])a.textContent=navMap[t];
+});
+const sideMap={'导航':'Navigation','漏洞复现':'Vulnerability Repros','分类':'Categories','常用工具':'Common Tools','在线工具':'Online Tools','站点':'Site','工具使用方法':'Tool guides','工具箱':'Toolbox','编解码':'Encode/Decode','哈希计算':'Hash','CIDR 计算':'CIDR','JWT 解码':'JWT Decode','最新文章':'Latest posts','关于 hacker-lab':'About hacker-lab','# Web安全':'# Web Security','# 授权绕过':'# Auth Bypass'};
+document.querySelectorAll('.sidebar h3,.sidebar a,.outline a').forEach(a=>{
+  const t=a.textContent.trim();if(sideMap[t])a.textContent=sideMap[t];
+});
+const titles={'2026-12-28-cve-2026-142383':'FortiWeb path-traversal auth bypass','2026-12-28-cve-2026-160185':'HestiaCP FTP command injection','2026-12-28-cve-2026-160639':'Radar kubeconfig exec code execution','2026-12-27-cve-2026-144980':'Movable Type Data API info disclosure','2026-12-27-cve-2026-151084':'GitLab / ExifTool code injection','2026-12-27-cve-2025-46337':'ADOdb PostgreSQL SQL injection','2026-12-26-cve-2026-142748':'NemesIIS · IIS/ASP.NET RCE','2026-12-26-cve-2026-143945':'Node.js JSON parser memory corruption','2026-12-26-cve-2025-29927':'Next.js middleware auth bypass','2026-12-26-cve-2026-125615':'Movable Type command injection'};
+document.querySelectorAll('.sidebar .tree a small').forEach(s=>{
+  const href=s.closest('a').getAttribute('href')||'';
+  for(const k in titles)if(href.includes(k))s.textContent=titles[k];
+});
+const search=document.querySelector('.site-search input');
+if(search){search.placeholder='Search posts / CVE…';search.setAttribute('aria-label','Search posts');}
+const toc=document.querySelector('.toc-title');if(toc)toc.textContent='// ON THIS PAGE';
+const back=document.querySelector('.back-list');if(back)back.textContent='← Back to post list';
+const foot=document.querySelector('.site-footer');
+if(foot){foot.innerHTML=foot.innerHTML.replace('hacker-lab 博客','hacker-lab blog').replace('每日更新最新网络漏洞复现过程','Daily vulnerability reproductions').replace('支持本站：','Support this site: ').replace('GitHub Sponsors 打赏','GitHub Sponsors');}
+const box=document.querySelector('.affiliate-box');
+if(box){
+  box.setAttribute('aria-label','Sponsored recommendation');
+  box.innerHTML='<h2 style="margin-top:0">// Build your lab · Recommended cloud servers <small>Sponsored</small></h2><p>Reproduce this vulnerability only on your own cloud server or local lab — never test targets you do not own or have permission to test. The links below are affiliate links; I may earn a commission at no extra cost to you.</p><ul><li><a href="https://www.aliyun.com/minisite/goods?userCode=38a0mekp" rel="sponsored noopener" target="_blank">Alibaba Cloud server deals (Sponsored)</a> · <a href="https://www.aliyun.com/activity/ecs/student-compute-package?userCode=38a0mekp" rel="sponsored noopener" target="_blank">Student compute package (Sponsored)</a></li><li><a href="https://www.tencentcloud.com/act/pro/lighthouse?from=30720&intl_cps_key=6a2b7d9eeb926940cec52a8ede958391" rel="sponsored noopener" target="_blank">Tencent Cloud Lighthouse (Sponsored)</a> · <a href="https://www.tencentcloud.com/act/pro/cvm?from=30721&intl_cps_key=6a2b7d9eeb926940cec52a8ede958391" rel="sponsored noopener" target="_blank">Tencent Cloud CVM (Sponsored)</a></li></ul><p><a href="'+root+'recommend.html">All recommended tools →</a></p>';
+}
+const whale=document.querySelector('.whale-mascot img');
+if(whale){whale.src=root+'assets/whale-girl.svg';whale.alt='Whale-girl mascot';}
+const wbtn=document.querySelector('.whale-mascot .wm-btn');
+if(wbtn)wbtn.setAttribute('aria-label','Whale-girl mascot, click to chat');
+})();

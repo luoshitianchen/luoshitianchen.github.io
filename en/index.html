@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>hacker-lab blog - Daily Vulnerability Reproductions</title>
+  <meta name="description" content="hacker-lab blog: daily vulnerability reproductions with CVE root-cause analysis, local lab walkthroughs, and remediation advice for security learners.">
+  <meta name="keywords" content="cybersecurity,vulnerability reproduction,CVE,hacker-lab,web security,RCE,command injection,security blog">
+  <meta name="author" content="hacker-lab">
+  <link rel="canonical" href="https://luoshitianchen.github.io/en/">
+  <link rel="alternate" hreflang="zh-CN" href="https://luoshitianchen.github.io/">
+  <link rel="alternate" hreflang="en" href="https://luoshitianchen.github.io/en/">
+  <link rel="alternate" hreflang="x-default" href="https://luoshitianchen.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="hacker-lab blog">
+  <meta property="og:title" content="hacker-lab blog - Daily Vulnerability Reproductions">
+  <meta property="og:description" content="Daily vulnerability reproductions: CVE root-cause analysis and local lab walkthroughs.">
+  <meta property="og:url" content="https://luoshitianchen.github.io/en/">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6822572800465278" crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="../assets/style.css">
+  <script defer src="../assets/matrix.js"></script>
+</head>
+<body>
+  <nav class="site-nav" aria-label="Main navigation">
+    <a class="brand" href="index.html">hacker-lab</a>
+    <ul>
+      <li><a href="index.html" aria-current="page">Home</a></li>
+      <li><a href="index.html#posts">Posts</a></li>
+      <li><a href="../about.html">About</a></li>
+    </ul>
+  </nav>
+  <header>
+    <h1>hacker-lab blog</h1>
+    <p class="subtitle">Notes on learning cybersecurity, one CVE at a time</p>
+  </header>
+  <main id="posts">
+    <p class="intro">New vulnerability reproductions every day — root cause, local lab setup, and how to fix it. All testing is done in isolated local labs only.</p>
+    <h2 class="section-title">Latest Posts LATEST_POSTS</h2>
+    <article>
+    <a class="post-card" href="posts/2026-12-28-cve-2026-142383.html">
+      <span class="date"><time datetime="2026-12-28">[ 2026-12-28 ]</time></span>
+      <h2>CVE-2026-142383: FortiWeb Admin Path-Traversal Authentication Bypass</h2>
+      <p>Path confusion lets unauthenticated requests act as admin: affected versions, local boundary checks, and why you must audit accounts after upgrading.</p>
+      <span class="tags"><span class="tag">Vuln Repro</span><span class="tag">FortiWeb</span><span class="tag">CWE-22</span><span class="tag">Auth Bypass</span></span>
+      <span class="read">&gt; READ_POST --execute</span>
+    </a>
+    </article>
+    <article>
+    <a class="post-card" href="posts/2026-12-28-cve-2026-160185.html">
+      <span class="date"><time datetime="2026-12-28">[ 2026-12-28 ]</time></span>
+      <h2>CVE-2026-160185: HestiaCP FTP Path Command Injection Privilege Escalation</h2>
+      <p>The patch predates the CVE by seven weeks: an unchecked ftp_path lands in sed, turning a regular tenant into root. Local marker checks and upgrading to 1.10.11.</p>
+      <span class="tags"><span class="tag">Vuln Repro</span><span class="tag">Command Injection</span><span class="tag">CWE-78</span><span class="tag">HestiaCP</span></span>
+      <span class="read">&gt; READ_POST --execute</span>
+    </a>
+    </article>
+    <article>
+    <a class="post-card" href="posts/2026-12-28-cve-2026-160639.html">
+      <span class="date"><time datetime="2026-12-28">[ 2026-12-28 ]</time></span>
+      <h2>CVE-2026-160639: Radar kubeconfig Exec Plugin Code Execution</h2>
+      <p>Config files are code too: a kubeconfig exec plugin inside a Secret runs on the operator's workstation. Marker verification in a kind lab.</p>
+      <span class="tags"><span class="tag">Vuln Repro</span><span class="tag">Kubernetes</span><span class="tag">CWE-829</span><span class="tag">Code Execution</span></span>
+      <span class="read">&gt; READ_POST --execute</span>
+    </a>
+    </article>
+    <article>
+    <a class="post-card" href="posts/2026-12-27-cve-2026-144980.html">
+      <span class="date"><time datetime="2026-12-27">[ 2026-12-27 ]</time></span>
+      <h2>CVE-2026-144980: Movable Type Data API Information Disclosure</h2>
+      <p>Response differences from a listing endpoint leak information that should stay hidden: fixed Dec 22, in KEV the next day. Local differential checks and remediation.</p>
+      <span class="tags"><span class="tag">Vuln Repro</span><span class="tag">Info Disclosure</span><span class="tag">CWE-203</span><span class="tag">CMS</span></span>
+      <span class="read">&gt; READ_POST --execute</span>
+    </a>
+    </article>
+    <article>
+    <a class="post-card" href="posts/2026-12-27-cve-2026-151084.html">
+      <span class="date"><time datetime="2026-12-27">[ 2026-12-27 ]</time></span>
+      <h2>CVE-2026-151084: GitLab / ExifTool Code Injection</h2>
+      <p>A JSON object in image metadata is executed by ExifTool as Perl code: how GitLab's emergency patch works, local version checks, and the double fix.</p>
+      <span class="tags"><span class="tag">Vuln Repro</span><span class="tag">GitLab</span><span class="tag">CWE-95</span><span class="tag">Code Injection</span></span>
+      <span class="read">&gt; READ_POST --execute</span>
+    </a>
+    </article>
+    <article>
+    <a class="post-card" href="posts/2026-12-27-cve-2025-46337.html">
+      <span class="date"><time datetime="2026-12-27">[ 2026-12-27 ]</time></span>
+      <h2>CVE-2025-46337: ADOdb PostgreSQL SQL Injection</h2>
+      <p>Identifiers are not values: unescaped field names in pg_insert_id(), added to KEV nineteen months after the patch. Docker A/B verification.</p>
+      <span class="tags"><span class="tag">Vuln Repro</span><span class="tag">SQL Injection</span><span class="tag">CWE-89</span><span class="tag">PostgreSQL</span></span>
+      <span class="read">&gt; READ_POST --execute</span>
+    </a>
+    </article>
+    <article>
+    <a class="post-card" href="posts/2026-12-26-cve-2026-142748.html">
+      <span class="date"><time datetime="2026-12-26">[ 2026-12-26 ]</time></span>
+      <h2>CVE-2026-142748 (NemesIIS): IIS + ASP.NET Unauthenticated RCE</h2>
+      <p>One request makes classic ASP.NET compile and run attacker code: the three-part logic chain, local Windows lab marker checks, and the double-patch hunt.</p>
+      <span class="tags"><span class="tag">Vuln Repro</span><span class="tag">RCE</span><span class="tag">CWE-94</span><span class="tag">IIS</span></span>
+      <span class="read">&gt; READ_POST --execute</span>
+    </a>
+    </article>
+    <article>
+    <a class="post-card" href="posts/2026-12-26-cve-2026-143945.html">
+      <span class="date"><time datetime="2026-12-26">[ 2026-12-26 ]</time></span>
+      <h2>CVE-2026-143945: Node.js 26 JSON.parse Memory Corruption</h2>
+      <p>A use-after-free in V8's JSON parser: deeply nested malformed JSON can crash the process and, under specific conditions, lead to RCE. Docker A/B repro.</p>
+      <span class="tags"><span class="tag">Vuln Repro</span><span class="tag">Node.js</span><span class="tag">CWE-416</span><span class="tag">RCE</span></span>
+      <span class="read">&gt; READ_POST --execute</span>
+    </a>
+    </article>
+    <article>
+    <a class="post-card" href="posts/2026-12-26-cve-2025-29927.html">
+      <span class="date"><time datetime="2026-12-26">[ 2026-12-26 ]</time></span>
+      <h2>CVE-2025-29927: Next.js Middleware Authorization Bypass</h2>
+      <p>Forging the x-middleware-subrequest internal header skips the whole middleware authorization layer; added to CISA KEV in Dec 2026. Local Docker repro and root-cause fix.</p>
+      <span class="tags"><span class="tag">Vuln Repro</span><span class="tag">Next.js</span><span class="tag">CWE-285</span><span class="tag">Auth Bypass</span></span>
+      <span class="read">&gt; READ_POST --execute</span>
+    </a>
+    </article>
+    <article>
+    <a class="post-card" href="posts/2026-12-26-cve-2026-125615.html">
+      <span class="date"><time datetime="2026-12-26">[ 2026-12-26 ]</time></span>
+      <h2>CVE-2026-125615: Movable Type Setup Wizard Unauthenticated OS Command Injection</h2>
+      <p>Root-cause analysis and local reproduction of the unauthenticated command injection in the Movable Type setup wizard.</p>
+      <span class="tags"><span class="tag">Vuln Repro</span><span class="tag">RCE</span><span class="tag">CWE-78</span><span class="tag">CMS</span></span>
+      <span class="read">&gt; READ_POST --execute</span>
+    </a>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <div><strong>hacker-lab blog</strong><br>Daily vulnerability reproductions</div>
+    <nav aria-label="Footer navigation"><a href="index.html">Home</a> · <a href="index.html#posts">Posts</a> · <a href="../about.html">About</a></nav>
+    <div class="motto">root@hacker-lab:~$ stay curious, stay secure</div>
+  </footer>
+</body>
+</html>
